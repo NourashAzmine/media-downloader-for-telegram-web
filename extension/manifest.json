@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Media Downloader for Telegram Web",
+  "short_name": "Media Downloader",
+  "version": "1.0.0",
+  "description": "Adds a download button for photos, videos, GIFs, stories and voice messages on Telegram Web. Not affiliated with Telegram.",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "Media Downloader for Telegram Web",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.telegram.org/*",
+        "https://webk.telegram.org/*",
+        "https://webz.telegram.org/*"
+      ],
+      "js": [
+        "tel_download.js"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'none'; object-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  },
+  "minimum_chrome_version": "111"
+}
